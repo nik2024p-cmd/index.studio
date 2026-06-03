@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Studio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fafafa;
+            color: #1a1a1a;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        header {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+        }
+
+        .logo::before {
+            content: "> ";
+            color: #3b82f6;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .products {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #eaeaea;
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .card-info {
+            flex: 1;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .card-desc {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .card-right {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .card-price {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .btn-order {
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.25rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-family: inherit;
+        }
+
+        .btn-order:hover {
+            background: #3b82f6;
+        }
+
+        .footer-info {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eaeaea;
+            text-align: center;
+        }
+
+        .payment-details {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            font-size: 0.75rem;
+            color: #888;
+            margin-bottom: 0.75rem;
+        }
+
+        .payment-details span {
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        .social-link {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.75rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .social-link:hover {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+        }
+
+        /* Ссылка на соглашение */
+        .terms-link {
+            font-size: 0.7rem;
+            color: #aaa;
+            text-decoration: none;
+            border-bottom: 1px dotted #ccc;
+        }
+
+        .terms-link:hover {
+            color: #3b82f6;
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 1.75rem;
+            max-width: 380px;
+            width: 90%;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+        }
+
+        .modal-content h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .modal-content p {
+            margin: 0.75rem 0;
+            font-size: 0.85rem;
+            color: #444;
+        }
+
+        .modal-divider {
+            height: 1px;
+            background: #eee;
+            margin: 1rem 0;
+        }
+
+        .close-modal {
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        /* Модальное окно для соглашения */
+        .terms-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .terms-content {
+            background: white;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border-radius: 20px;
+        }
+
+        .terms-content h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .terms-content h4 {
+            font-size: 1rem;
+            font-weight: 500;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .terms-content p {
+            font-size: 0.8rem;
+            color: #555;
+            margin-bottom: 0.75rem;
+            line-height: 1.5;
+        }
+
+        .close-terms {
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        @media (max-width: 550px) {
+            .container { padding: 1.5rem; }
+            .card { flex-direction: column; text-align: center; }
+            .card-right { justify-content: center; }
+            .payment-details { flex-direction: column; gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">Import Studio</div>
+            <div class="subtitle">разработка на Python и HTML</div>
+        </header>
+
+        <div class="products">
+            <div class="card">
+                <div class="card-info">
+                    <div class="card-title">Telegram бот</div>
+                    <div class="card-desc">любой сложности, под ключ</div>
+                </div>
+                <div class="card-right">
+                    <div class="card-price">50₽</div>
+                    <button class="btn-order" data-product="Telegram бот" data-price="50">Заказать</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-info">
+                    <div class="card-title">Сайт любой сложности</div>
+                    <div class="card-desc">HTML/CSS/JS, без домена</div>
+                </div>
+                <div class="card-right">
+                    <div class="card-price">75₽</div>
+                    <button class="btn-order" data-product="Сайт" data-price="75">Заказать</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-info">
+                    <div class="card-title">Форум с любым стилем</div>
+                    <div class="card-desc">полноценный форум без заполнений</div>
+                </div>
+                <div class="card-right">
+                    <div class="card-price">100₽</div>
+                    <button class="btn-order" data-product="Форум" data-price="100">Заказать</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-info">
+            <div class="payment-details">
+                <span>💳 2202 2088 8857 6692</span>
+                <span>Ковтун Даниил</span>
+                <span>Сбербанк</span>
+                <span><a href="https://vk.ru/daniil.color" target="_blank" class="social-link">📱 VK</a></span>
+            </div>
+            <div style="margin-top: 0.75rem;">
+                <a href="#" id="termsLink" class="terms-link">Пользовательское соглашение</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно заказа -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <h3>Оформление заказа</h3>
+            <p>Товар: <strong id="modalProduct"></strong></p>
+            <p>Сумма: <strong id="modalPrice"></strong> ₽</p>
+            <div class="modal-divider"></div>
+            <p style="font-size: 0.7rem; color: #888;">Реквизиты для оплаты</p>
+            <p style="font-family: monospace; font-size: 0.85rem;">2202 2088 8857 6692</p>
+            <p style="font-size: 0.75rem;">Ковтун Даниил (Сбербанк)</p>
+            <div class="modal-divider"></div>
+            <p style="font-size: 0.7rem; color: #666;">Нажимая «Оплатил», вы соглашаетесь с <a href="#" id="termsLinkModal" style="color: #3b82f6;">пользовательским соглашением</a></p>
+            <div class="modal-divider"></div>
+            <p style="font-size: 0.75rem;">После оплаты напишите в <a href="https://vk.ru/daniil.color" target="_blank" style="color: #3b82f6;">VK</a> с чеком</p>
+            <button class="close-modal">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно с пользовательским соглашением -->
+    <div id="termsModal" class="terms-modal">
+        <div class="terms-content">
+            <h3>📄 Пользовательское соглашение</h3>
+            <p style="font-size: 0.75rem; color: #888; margin-bottom: 1rem;">Последнее обновление: 3 июня 2026 г.</p>
+            
+            <h4>1. Общие положения</h4>
+            <p>1.1. Настоящее соглашение регулирует отношения между Исполнителем (Import Studio) и Заказчиком при приобретении услуг по разработке программного обеспечения.</p>
+            <p>1.2. Оформляя заказ и осуществляя оплату, Заказчик автоматически принимает условия настоящего соглашения без дополнительного подписания.</p>
+            
+            <h4>2. Порядок оказания услуг</h4>
+            <p>2.1. Исполнитель обязуется выполнить заказ в согласованные сроки после получения оплаты.</p>
+            <p>2.2. Результат работы передаётся Заказчику в цифровом виде (исходный код, файлы).</p>
+            <p>2.3. Под «выполнением заказа» понимается передача готового рабочего продукта Заказчику.</p>
+            
+            <h4>3. Условия возврата денежных средств</h4>
+            <p>3.1. Заказчик НЕ имеет права оформить возврат денежных средств после того, как заказ выполнен и передан Заказчику.</p>
+            <p>3.2. Возврат возможен ТОЛЬКО в случае, если Исполнитель не приступил к выполнению заказа в течение 7 (семи) рабочих дней с момента оплаты.</p>
+            <p>3.3. Возврат не производится, если Заказчику не понравился внешний вид, стиль или функционал, если они соответствуют изначальному техническому заданию.</p>
+            <p>3.4. Исполнитель не несёт ответственности за блокировку аккаунтов (например, Telegram ботов) со стороны сторонних платформ после передачи готового продукта.</p>
+            
+            <h4>4. Ответственность</h4>
+            <p>4.1. Исполнитель не гарантирует, что функционал будет работать на сторонних хостингах без дополнительной настройки окружения.</p>
+            <p>4.2. Любые доработки сверх оговорённого объёма оплачиваются отдельно.</p>
+            
+            <h4>5. Заключительные положения</h4>
+            <p>5.1. Совершая оплату, Заказчик подтверждает, что ознакомлен и согласен со всеми пунктами настоящего соглашения.</p>
+            <p>5.2. Исполнитель оставляет за собой право изменять условия соглашения без предварительного уведомления.</p>
+            
+            <button class="close-terms" id="closeTermsBtn">Принимаю и закрываю</button>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('orderModal');
+        const termsModal = document.getElementById('termsModal');
+        const modalProduct = document.getElementById('modalProduct');
+        const modalPrice = document.getElementById('modalPrice');
+
+        // Открытие заказа
+        document.querySelectorAll('.btn-order').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const product = btn.getAttribute('data-product');
+                const price = btn.getAttribute('data-price');
+                modalProduct.textContent = product;
+                modalPrice.textContent = price;
+                modal.style.display = 'flex';
+            });
+        });
+
+        // Закрытие модалки заказа
+        document.querySelector('.close-modal').addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+            if (e.target === termsModal) {
+                termsModal.style.display = 'none';
+            }
+        });
+
+        // Открытие соглашения
+        const openTerms = () => {
+            termsModal.style.display = 'flex';
+        };
+
+        document.getElementById('termsLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            openTerms();
+        });
+
+        // Ссылка на соглашение внутри модалки заказа
+        const termsLinkModal = document.getElementById('termsLinkModal');
+        if (termsLinkModal) {
+            termsLinkModal.addEventListener('click', (e) => {
+                e.preventDefault();
+                modal.style.display = 'none';
+                openTerms();
+            });
+        }
+
+        // Закрытие соглашения
+        document.getElementById('closeTermsBtn').addEventListener('click', () => {
+            termsModal.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
